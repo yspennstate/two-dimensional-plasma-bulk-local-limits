@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Gin}{\mathrm{Gin}_\beta}
+\newcommand{\Av}{\mathsf{Av}}
+\newcommand{\Rot}{\operatorname{Rot}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\X}{\mathbf X}
+\newcommand{\Y}{\mathbf Y}
+\newcommand{\br}[1]{\langle #1\rangle}
+
+\title{Local limits of the two-dimensional one-component plasma at every bulk point for $\beta\le2$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the two-dimensional one-component plasma at inverse temperature $\beta\le2$. A stationary point process that satisfies the canonical DLR equations and a variance bound for smooth linear statistics is the state $\Gin$ of Boursier and Lebl\'e. Consequently, for the gas confined to a disk, the configuration seen from any sequence of bulk points converges to $\Gin$. The same holds, after rescaling by the local density, in the inner part of the droplet for smooth radial confining potentials whose Laplacian is bounded below by a positive constant. For $\beta\le2$ this answers the question of Boursier and Lebl\'e on other centres, and in part their question on radial potentials. The main estimate bounds the mean interaction between a disk of radius $R$ and its exterior by $O(R\log R)$. For the potential $(|x|^2+t|x|^4)/2$ we also show that at the centre the Laplace functionals differ from those for $t=0$ by $O(N^{-1/2})$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 82B05; Secondary 60G55, 60K35, 82D10.
+
+\noindent\textit{Keywords.} One-component plasma, Coulomb gas, DLR equations, local limit, universality, Poincar\'e inequality.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+\phantomsection\label{nt:g}Let $\beta>0$, identify $\R^2$ with $\C$, and let $g(x)=-\log|x|$. \phantomsection\label{nt:hard}The two-dimensional one-component plasma of $N$ particles is the probability measure on $N$-tuples of points of the disk $\Sigma_N$ of centre $0$ and area $N$ with density proportional to $\exp(-\beta F_N)$, where
+\[
+F_N=\frac12\iint_{x\ne y}g(x-y)\,\dd(\X_N-\mathrm{Leb})(x)\,\dd(\X_N-\mathrm{Leb})(y),
+\qquad \X_N=\sum_{i=1}^N\delta_{x_i},
+\]
+the integrals run over $\Sigma_N$, and $\mathrm{Leb}$ is area measure. \phantomsection\label{nt:shift}For a point $x$ we write $\X_N-x$ for $\sum_i\delta_{x_i-x}$. \phantomsection\label{nt:bulk}A sequence of points $x_N\in\Sigma_N$ lies \emph{in the bulk} if $\liminf N^{-1/2}\operatorname{dist}(x_N,\partial\Sigma_N)>0$.
+
+At $\beta=2$ the model is the complex Ginibre ensemble~\cite{Gin} with a hard wall and the local limit is explicit. For other $\beta$, local laws and tightness of $\X_N-x_N$ are due to Armstrong and Serfaty~\cite{AS}, and Lebl\'e~\cite{Leb} proved that every limit point in the bulk satisfies the DLR equations, is number rigid and is translation invariant. \phantomsection\label{nt:Gin}Boursier and Lebl\'e~\cite{BL} recently proved that for $0<\beta\le2$ there is a unique \emph{good} solution of these equations, which we call $\Gin$, and that $\X_N-x_N\to\Gin$ for every bounded sequence $x_N$. Here good includes a decay condition on the truncated two-point function, their condition (G3). In \cite[\S1.3]{BL} they ask whether the convergence holds for sequences $x_N$ that escape to infinity within the bulk, observe that it would follow from (G3) for the limit points, and ask whether radial confining potentials give the same limit. They also suggest that a direct proof of uniqueness for the DLR equations should exist, as for the $\mathrm{Sine}_\beta$ process on the line~\cite{Assiotis}. Fluctuations of smooth linear statistics, which we use below, are studied in~\cite{BBNY,Serfaty}.
+
+\subsection*{Results}
+\phantomsection\label{nt:ball}Write $B_r$ for the open disk of radius $r$ about $0$. \phantomsection\label{nt:norm}For $r\ge1$ and $\varphi\in C_c^\infty(B_r)$ put
+\[
+\|\varphi\|_r=\max_{0\le k\le3}r^k\sup|\nabla^k\varphi| .
+\]
+\phantomsection\label{nt:pp}A point process is a random locally finite point measure $\X$ on $\R^2$, with law $P$; it is \emph{stationary} if $P$ is invariant under translations. \phantomsection\label{nt:test}We write $\Y(f)=\int f\,\dd\Y$. \phantomsection\label{nt:V}We say that $P$ has the \emph{smooth variance bound} if, for a constant $C_0$,
+\begin{equation}\label{V}
+\E\Bigl|\X(\varphi)-\int\varphi\,\dd x\Bigr|^2\le C_0\,\|\varphi\|_r^2
+\qquad\text{for all }r\ge1,\ \varphi\in C_c^\infty(B_r).
+\end{equation}
+The Dobrushin--Lanford--Ruelle (DLR) equations describe the law of the points in a disk conditionally on the points outside and on the number inside; they are stated precisely in \cref{sec:setting}.
+
+\begin{theorem}\label{thm:unique}
+Let $0<\beta\le2$ and let $P$ be the law of a stationary point process with the smooth variance bound~\eqref{V} that satisfies the DLR equations at inverse temperature $\beta$. Then $P=\Gin$.
+\end{theorem}
+
+In words, among stationary laws with bounded fluctuations of smooth statistics the DLR equations have one solution only, the limit found by Boursier and Lebl\'e. No decay of correlations and no rotation invariance is assumed. The known bulk estimates of~\cite{Leb} give both hypotheses for the limit points of the gas in a disk, and this yields the following.
+
+\begin{theorem}\label{thm:hard}
+Let $0<\beta\le2$ and let $x_N\in\Sigma_N$ be any sequence in the bulk. Then $\X_N-x_N$ converges in distribution, for the vague topology, to $\Gin$.
+\end{theorem}
+
+Since $\Gin$ is a good solution of the DLR equations~\cite[Theorem~2]{BL}, every bulk limit point therefore satisfies (G3).
+
+\phantomsection\label{nt:soft}For soft confinement let $V\in C^\infty(\R^2)$ be radial with $\Delta V\ge\kappa>0$ everywhere, and consider the density on $(\R^2)^N$ proportional to
+\begin{equation}\label{softlaw}
+\prod_{i<j}|x_i-x_j|^\beta\exp\Bigl(-\beta N\sum_{i=1}^NV(x_i)\Bigr).
+\end{equation}
+\phantomsection\label{nt:droplet}The limiting density of particles, per particle, is $\rho=\Delta V/(2\pi)$ on the disk (the \emph{droplet}) of radius $r_V$, where $r_V V'(r_V)=1$.
+
+\begin{theorem}\label{thm:radial}
+Let $0<\beta\le2$, let $V\in C^\infty(\R^2)$ be radial with $\Delta V\ge\kappa>0$, let $0<\delta<1$, and let $x_N$ be any points with $|x_N|\le(1-\delta)r_V$. Then under~\eqref{softlaw} the point processes
+\[
+\sum_{i=1}^N\delta_{\sqrt{N\rho(x_N)}\,(x_i-x_N)}
+\]
+converge in distribution to $\Gin$.
+\end{theorem}
+
+The hypotheses hold for $V(x)=\pi|x|^2/2$ and for $V(x)=(|x|^2+t|x|^4)/2$ with $t\ge0$. At $\beta=2$ the gas is determinantal and bulk universality is known for far more general potentials~\cite{Berman,AHM}. For $\beta\ne2$ we are not aware of an earlier result of this kind; \cite[\S1.3]{BL} states that none is known. At the centre the soft quadratic case $V(x)=\pi|x|^2/2$ is noted in~\cite[\S2.1]{BL}, and we compare the quartic and quadratic gases with a rate.
+
+Lebl\'e asked whether the laws seen from a point converge and whether the DLR equations have only one solution~\cite[\S1.4]{Leb}. For $\beta\le2$, \cref{thm:hard,thm:radial} give the convergence at bulk points in the settings above, and \cref{thm:unique} gives uniqueness among stationary solutions that satisfy the variance bound.
+
+\begin{theorem}\label{thm:rate}
+\phantomsection\label{nt:quartic}Let $0<\beta\le2$, and for $t\in[0,1]$ let $\lambda_t$ be the law on $(\R^2)^n$ with density proportional to
+\[
+\prod_{i<j}|x_i-x_j|^\beta\exp\Bigl(-\beta\sum_{i=1}^n\Bigl(\frac\pi2|x_i|^2+\frac{t\pi^2}{2n}|x_i|^4\Bigr)\Bigr).
+\]
+Then for every nonnegative $f\in C_c^\infty(\R^2)$,
+\[
+\sup_{0\le t\le1}\bigl|\E_{\lambda_t}e^{-\X(f)}-\E_{\lambda_0}e^{-\X(f)}\bigr|\le C_fn^{-1/2},\qquad \X=\sum_{i=1}^n\delta_{x_i}.
+\]
+\end{theorem}
+
+With $x=\sqrt{n/\pi}\,z$ the law $\lambda_t$ is~\eqref{softlaw} for $V(z)=(|z|^2+t|z|^4)/2$ and $N=n$. \Cref{fig:windows} shows the statement of \cref{thm:radial} on one sample.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_windows.pdf}
+\caption{(a) A sample of $N=1500$ points from~\eqref{softlaw} with $V(x)=(|x|^2+|x|^4)/2$ and $\beta=1$, made by a Metropolis chain of $600$ sweeps. The grey circle bounds the droplet, $r_V^2+2r_V^4=1$. The disks A and B have radius $5/\sqrt{N\rho(x_0)}$ about $x_0=0$ and $x_0=0.48$. (b), (c) The two disks after the change of variables $z=\sqrt{N\rho(x_0)}\,(x-x_0)$; they contain $81$ and $84$ points, and their area is $78.5$. \Cref{thm:radial} says that both pictures have the same limiting law.}
+\label{fig:windows}
+\end{figure}
+
+\subsection*{Outline}
+The idea behind all the results is that a disk of radius $R$ feels its exterior essentially through its boundary: the mean interaction across $\partial B_R$ is far smaller than the area $R^2$, so after averaging over the disk the exterior cannot change what is seen near a typical point. The proof of \cref{thm:unique} compares $P$, inside a disk $D$ of radius $R$, with the finite gas of the same number of points in $D$ without exterior field. The relative entropy of the conditional law with respect to that gas is at most $\beta$ times the mean interaction between $D$ and its exterior. We expand this interaction in angular moments on the circle $\partial D$ and estimate each moment by the spectral measure of $P$; the variance bound controls the spectral measure well enough to give $O(R\log R)$, which is small compared with the area of $D$ (\cref{sec:cost}). The order $R\log R$ is the one suggested by a numerical computation in \cite[Remark~6.9]{BL}. Concentration for the finite gas~\cite[Proposition~4.16]{BL} then transfers to $P$ the limit of the averaged Laplace functionals of the neutral gas, and extremality of $\Gin$ removes the remaining average over rotations (\cref{sec:identification}).
+
+For \cref{thm:hard} the hypotheses come from~\cite{Leb} (\cref{sec:hard}). For \cref{thm:radial} they have to be proved: we give a Poincar\'e inequality for radial potentials (\cref{sec:poincare}), use Serfaty's fluctuation bounds~\cite{Serfaty} in the bulk, and establish translation invariance and the DLR equations (\cref{sec:radial,sec:stationary}). \Cref{thm:rate} follows from a weighted form of the same covariance inequality (\cref{sec:rate}). \Cref{fig:flow} shows the order of the argument.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  box/.style={draw,align=center,inner sep=5pt,font=\small}]
+\node[box] (hyp) at (0,0) {stationary, variance bound~\eqref{V}, DLR};
+\node[box] (cost) at (0,-1.3) {interaction with the exterior $O(R\log R)$};
+\node[box] (ent) at (0,-2.6) {entropy against the gas in $D$ is $o(R^2)$};
+\node[box] (rot) at (0,-3.9) {rotation average of $P$ equals $\Gin$};
+\node[box] (end) at (0,-5.2) {$P=\Gin$ by extremality};
+\node[box] (hard) at (-4.4,1.5) {gas in a disk:\\ Lebl\'e's estimates};
+\node[box] (soft) at (4.4,1.5) {radial potential:\\ Poincar\'e, Serfaty, flows};
+\draw[->] (hard)--(hyp);
+\draw[->] (soft)--(hyp);
+\draw[->] (hyp)--(cost);
+\draw[->] (cost)--(ent);
+\draw[->] (ent)--(rot);
+\draw[->] (rot)--(end);
+\end{tikzpicture}
+\caption{The order of the argument. The two boxes at the top supply the hypotheses of \cref{thm:unique} for the limit points in \cref{thm:hard} and \cref{thm:radial}.}
+\label{fig:flow}
+\end{figure}
+
+\section{Setting}\label{sec:setting}
+
+\phantomsection\label{nt:O}Throughout, $C$ and $c$ with or without indices are positive constants. They may depend on $\beta$, $V$, $\delta$, $C_0$ and the fixed cut-off functions, but not on $N$, $R$, $T$ or the scales $L$; their value may change from line to line. The symbols $O(\cdot)$ and $o(\cdot)$ have their usual meaning.
+
+\phantomsection\label{nt:vdm}For $Z=(z_1,\dots,z_m)\in\C^m$ let $W(Z)=\prod_{i<j}(z_i-z_j)$. \phantomsection\label{nt:a}Put $a=\pi\beta/2$. \phantomsection\label{nt:gas}For $c>0$, $m\ge1$ and $R>0$ let $G^c_{m,R}$ be the law of $m$ points in $B_R$ with density proportional to $|W(Z)|^\beta e^{-c\sum|z_i|^2}$, seen as a random point measure. Let $G_{m,R}=G^a_{m,R}$, let $G_{0,R}$ be the law of the empty configuration, and put $G_m=G_{m,r_m}$ with $r_m=\sqrt{m/\pi}$. The last gas is neutral: its disk has area $m$.
+
+\phantomsection\label{nt:D}Fix $R>0$ and write $D=B_R$, $A=\pi R^2$. \phantomsection\label{nt:YD}For a configuration $\X$ let $\X_D$ be its restriction to $D$, let $m=\X(D)$, \phantomsection\label{nt:mu}and put $\mu=\X-\mathrm{Leb}$. \phantomsection\label{nt:chi}Fix a radial $\chi\in C_c^\infty(B_2)$ with $0\le\chi\le1$ and $\chi=1$ on $B_1$, let $\chi_T=\chi(\cdot/T)$, and for $x\in D$ let
+\begin{equation}\label{hT}
+h_T(x)=\int_{D^c}\chi_T(y)\bigl(g(x-y)-g(-y)\bigr)\,\dd\mu(y).
+\end{equation}
+\phantomsection\label{nt:h}Since $\chi_T$ is radial and the mean of $g(x-\cdot)-g$ over a circle of radius larger than $|x|$ vanishes, the area measure in $\mu$ contributes nothing, so $h_T$ is a finite sum over the points of $\X$ outside $D$. Let $h=\lim_{n\to\infty}h_{2^n}$ whenever the limit exists uniformly on $D$; \cref{lem:field} shows that it exists almost surely under the hypotheses of \cref{thm:unique}. Then $P$ \emph{satisfies the DLR equations} if, for every $R$, conditionally on the configuration outside $D$ and on $m$, the law $Q$ of $\X_D$ is given by
+\begin{equation}\label{dlr}
+\frac{\dd Q}{\dd G_{m,R}}(\Y)=\frac{e^{-\beta \Y(h)}}{Z},\qquad Z=\E_{G_{m,R}}e^{-\beta\Y(h)} .
+\end{equation}
+\phantomsection\label{nt:Q}The factor $|W|^\beta e^{-a\sum|z_i|^2}$ in $G_{m,R}$ collects the interaction of the points in $D$ with each other and with the area measure of $D$, and $\Y(h)$ their interaction with everything outside. Since $G_{m,R}$ charges simple configurations only, such a process is simple.
+
+\subsection*{The facts from the finite theory}
+We use the following statements of~\cite{BL}, all for $0<\beta\le2$.
+
+\smallskip
+\noindent(a) \emph{Convergence at the centre} \cite[Corollary~3]{BL}: $\X_N\to\Gin$ in distribution, where $\Gin$ is rotation invariant and is a good solution of the DLR equations \cite[Theorem~2]{BL}.
+
+\smallskip
+\noindent(b) \emph{Concentration} \cite[Proposition~4.16]{BL}: for nonnegative $f\in C_c^\infty(\R^2)$, $m\ge1$, $R>0$, let
+\begin{equation}\label{Av}
+\Av^f_R(\Y)=\frac1A\int_{D}\int_0^{2\pi}\exp\Bigl(-\int f\bigl(e^{i\theta}(y-x)\bigr)\,\dd\Y(y)\Bigr)\frac{\dd\theta}{2\pi}\,\dd x .
+\end{equation}
+\phantomsection\label{nt:Av}Then there are $t_f>0$ and $C_f$, independent of $m$ and $R$, with
+\begin{equation}\label{conc}
+\log\E_{G_{m,R}}\exp\bigl(tA(\Av^f_R-\E_{G_{m,R}}\Av^f_R)\bigr)\le C_fAt^2\qquad(|t|\le t_f).
+\end{equation}
+
+\noindent(c) \emph{The neutral gas} \cite[Proposition~7.2 and \S7.2]{BL}: \phantomsection\label{nt:q}the numbers $q_m=\E_{G_m}\Av^f_{r_m}$ converge as $m\to\infty$, to a limit which we call $q$.
+
+\smallskip
+\noindent(d) \emph{Poincar\'e inequality} \cite[Proposition~4.17]{BL}: for smooth symmetric real $F$ near $\overline{B_R}^{\,m}$,
+\begin{equation}\label{poinhard}
+\Var_{G^c_{m,R}}F\le\frac1c\,\E_{G^c_{m,R}}\sum_{i=1}^m|\nabla_iF|^2 .
+\end{equation}
+\noindent(e) \emph{Extremality} \cite[Lemma~7.3]{BL}: $\Gin$ is not a nontrivial mixture of two stationary laws.
+
+\section{Bulk limit points of the gas in a disk}\label{sec:hard}
+
+\begin{lemma}\label{lem:hardhyp}
+Let $\beta>0$, let $x_N$ be in the bulk, and let $P$ be a limit point of the laws of $\X_N-x_N$. Then $P$ is stationary, has the smooth variance bound, and satisfies the DLR equations.
+\end{lemma}
+
+\begin{proof}
+Stationarity is \cite[Corollary~1.1]{Leb}. \phantomsection\label{nt:ell}For the variance bound we use \cite[Corollary~4.7(2)]{Leb}: there are $C$ and a length $\ell_0$ such that if $\ell\ge\ell_0$ and a real function $\varphi$ of class $C^3$, supported in $B_{4\ell}$, satisfies $|\nabla^k\varphi|\le c_\varphi\ell^{-k}$ for $k=1,2,3$, then
+\[
+\log\E_P\exp\bigl(s(\X(\varphi)-\textstyle\int\varphi)\bigr)\le C\bigl(|s|c_\varphi+s^4c_\varphi^4\bigr)
+\qquad\Bigl(|s|\le\frac{\ell^2}{Cc_\varphi}\Bigr).
+\]
+Given $\varphi\in C_c^\infty(B_r)$, $r\ge1$, take $\ell=\max(r,\ell_0)$ and $c_\varphi=\max(1,\ell_0^3)\|\varphi\|_r$, and enlarge $\ell_0$ so that $\ell_0^2\ge C$. Then $s=\pm1/c_\varphi$ is allowed, so $\E_P\exp(|\X(\varphi)-\int\varphi|/c_\varphi)$ is bounded by a constant, which gives~\eqref{V}. Complex $\varphi$ are treated through real and imaginary parts.
+
+\leavevmode\phantomsection\label{nt:Leb}For the DLR equations we use \cite[Theorem~1]{Leb}. In the notation there, the conditional law of the configuration in $D$ has density proportional to $\exp(-\beta(F_D+M_D))$ with respect to $m$ independent uniform points. Here $F_D$ is the energy $\frac12\iint_{x\ne y}g\,\dd(\Y-\mathrm{Leb})^{\otimes2}$ inside $D$. The term $M_D$ is the limit, along the partial sums of a smooth dyadic partition of unity, of the interaction of $\Y-\X_D$ with $\mu$ outside $D$. Up to a constant $F_D=-\log|W|+\frac\pi2\sum|y_i|^2$, because the potential of the area measure of $D$ is a constant minus $\pi|x|^2/2$ inside $D$. The partial sums have the form $\Y(h^{(n)})$ up to a constant, where $h^{(n)}$ is~\eqref{hT} with $\chi_{2^n}$ replaced by a smooth cut-off $\widetilde\chi_n$ equal to $1$ on $B_{2^n}$, supported in $B_{2^{n+1}}$, with $|\nabla^k\widetilde\chi_n|\le C2^{-nk}$. For $x$ in a compact subset of $B_{2R}$ and $2^n\ge4R$ the test function $(\widetilde\chi_n-\chi_{2^n})(g(x-\cdot)-g(-\cdot))$ has norm $O_R(2^{-n})$ at scale $2^{n+2}$. By~\eqref{V} and the mean value property in $x$, the supremum over $D$ of $h^{(n)}-h_{2^n}$ has $L^2$ norm $O_R(2^{-n})$, so it tends to $0$ almost surely. Hence $M_D=\Y(h)+{}$constant, and the density is~\eqref{dlr}.
+\end{proof}
+
+\section{The cost of the boundary}\label{sec:cost}
+
+In this section $\beta>0$ is arbitrary, and $P$ is stationary with the smooth variance bound~\eqref{V}. Applying~\eqref{V} to $\varphi(\cdot/s)$ with a fixed bump $\varphi\ge0$ gives a bound independent of $s$, while the mean of $\X(\varphi(\cdot/s))-s^2\int\varphi$ is $(\varrho-1)s^2\int\varphi$ if $P$ has intensity $\varrho$. Hence $P$ has intensity one. In particular almost surely no point of $\X$ lies on a given circle.
+
+\subsection{The exterior field}
+
+\begin{lemma}\label{lem:field}
+Almost surely $h_{2^n}$ converges uniformly on $\overline D$. The limit $h$ is continuous on $\overline D$, harmonic in $D$, and $h(0)=0$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:ux}Let $T\ge4R$ and $|x|\le2R$. The function $u_x(y)=(\chi_{2T}(y)-\chi_T(y))(g(x-y)-g(-y))$ is supported in $T\le|y|\le4T$ and satisfies $|\nabla^ku_x|\le C_kRT^{-1-k}$, so $\|u_x\|_{4T}\le CR/T$. Moreover $h_{2T}(x)-h_T(x)=\mu(u_x)$, and it is harmonic in $x\in B_{2R}$. By the mean value property the supremum over $\overline D$ is at most the average of $|\mu(u_x)|$ over $x\in B_{2R}$ up to a constant factor, so its $L^2(P)$ norm is $O(R/T)$ by~\eqref{V}. The norms are summable over $T=2^n$, which gives the almost sure uniform convergence. Each $h_T$ is harmonic in $D$, continuous on $\overline D$ and zero at the origin.
+\end{proof}
+
+\subsection{The spectral measure}
+
+\phantomsection\label{nt:hat}The centred random measure $\mu$ is second order stationary. It therefore has a spectral (Bartlett) measure $\sigma$, a positive tempered measure with
+\begin{equation}\label{bartlett}
+\E_P|\mu(u)|^2=\frac1{(2\pi)^2}\int|\widehat u(\xi)|^2\,\dd\sigma(\xi),\qquad\widehat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x,
+\end{equation}
+for $u\in C_c^\infty(\R^2,\C)$; see \cite[Chapter~8]{DVJ}.
+
+\begin{lemma}\label{lem:sigma}
+There is $C$ with $\sigma(B_\varepsilon)\le C\varepsilon^4$ for $\varepsilon\le1$ and $\sigma(B_1+\xi_0)\le C$ for all $\xi_0$. Consequently
+\begin{equation}\label{integrable}
+\int\frac{1+\log(1+|\xi|)}{|\xi|^3}\,\dd\sigma(\xi)<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $\varphi\ge0$ in $C_c^\infty(B_{1/2})$ with $\int\varphi=1$. Then $\operatorname{Re}\widehat\varphi\ge\cos\frac12$ on $B_1$. For $s\ge1$ the function $\varphi_s=\varphi(\cdot/s)$ has $\|\varphi_s\|_s\le\|\varphi\|_1$, and $\widehat{\varphi_s}(\xi)=s^2\widehat\varphi(s\xi)$. Thus~\eqref{V} and~\eqref{bartlett} give $s^4\sigma(B_{1/s})\le C$. For the second bound apply~\eqref{bartlett} to $u(x)=e^{i\xi_0\cdot x}\varphi(x)$: here $|\widehat u|\ge\cos\frac12$ on $B_1+\xi_0$, and $\E_P|\mu(u)|^2\le\E_P(\X(\varphi)+1)^2$, which is bounded by~\eqref{V}. Consequently $\sigma(B_t)=O(t^2)$ for $t\ge1$. Splitting into dyadic annuli, the part of~\eqref{integrable} near the origin is at most $C\sum_j2^{3j}2^{-4j}$ and the part at infinity at most $C\sum_j(1+j)2^{-3j}2^{2j}$.
+\end{proof}
+
+\subsection{Angular moments}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[thick] (0,0) circle (2);
+\node at (-0.2,-2.3) {$D=B_R$};
+\foreach \x/\y in {0.3/0.4,-0.9/0.8,1.1/-0.5,-0.4/-1.1,0.7/1.3,-1.3/-0.3,0.1/-0.3,1.4/0.6}{\fill (\x,\y) circle (2pt);}
+\foreach \x/\y in {2.6/0.5,-2.4/1.1,0.4/2.6,-1.5/-2.0,2.2/-1.6,-3.0/-0.4,1.9/2.1,3.3/-0.3,-0.9/2.4,1.0/-2.7}{\draw (\x,\y) circle (2pt);}
+\draw[->] (0,0)--(1.414,1.414);
+\node[above left] at (0.8,0.8) {$R$};
+\draw[dashed,->] (0.3,0.4)--(2.6,0.5);
+\node[above] at (2.3,0.55) {$g(x-y)$};
+\node[right,align=left] at (4.0,0) {inside: $I_k=\mu\bigl(\ind_D(z/R)^k\bigr)$\\[4pt] outside: $O_{k,T}=\mu\bigl(\chi_T\ind_{D^c}(R/z)^k\bigr)$};
+\end{tikzpicture}
+\caption{The interaction between the points inside the disk (filled) and outside (open) factorises into products of angular moments, $\operatorname{Re}\sum_{k\ge1}I_kO_{k,T}/k$.}
+\label{fig:disk}
+\end{figure}
+
+The splitting behind the next bound is drawn in \cref{fig:disk}.
+
+\begin{proposition}\label{prop:cost}
+For $R\ge4$,
+\[
+\E_P(m-A)^2\le CR,\qquad\E_P|\X_D(h)|\le CR\log R .
+\]
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:J}Let $J_j$ be the Bessel function of integer order $j$, so that $\sum_jJ_j(t)^2=1$ and $|J_j(t)|=\bigl|\int_0^{2\pi}e^{ij\theta-it\cos\theta}\dd\theta/2\pi\bigr|$. For $t\ge1$ and $|j|\le t/2$ one has $|J_j(t)|\le Ct^{-1/2}$ by van der Corput's lemma \cite[Chapter~VIII]{Stein} applied to the phase $j\theta-t\sin\theta$: its first derivative is at least $t/4$ in modulus where $|\cos\theta|\ge3/4$, and its second derivative is at least $\sqrt7\,t/4$ in modulus elsewhere. Hence
+\begin{equation}\label{bessel}
+|J_1(t)|^2\le\frac{C}{1+t},\qquad\sum_{k\ge1}\frac{J_{k+1}(t)^2+J_{k-1}(t)^2}{k}\le C\,\frac{\log(2+t)}{1+t}\qquad(t\ge0),
+\end{equation}
+where for large $t$ one uses the decay bound for $k\le t/4$, and $1/k<4/t$ together with $\sum_jJ_j^2=1$ for $k>t/4$.
+
+\phantomsection\label{nt:pk}For integers $k\ge0$ let $p_k(z)=\ind_D(z)(z/R)^k$ and $I_k=\mu(p_k)$, so that $I_0=m-A$. For $k\ge1$ and $T=2^n\ge4R$ let $w_k(z)=\ind_{D^c}(z)(R/z)^k$ and $O_{k,T}=\mu(\chi_Tw_k)$. \phantomsection\label{nt:dbar}With $\bar\partial=\frac12(\partial_1+i\partial_2)$, $z=Re^{i\theta}$ on $\partial D$ and $\dd s$ arc length there, in the sense of distributions
+\[
+\bar\partial p_k=-\tfrac12e^{i(k+1)\theta}\dd s,\qquad\bar\partial(\chi_Tw_k)=\tfrac12e^{i(1-k)\theta}\dd s+v_{k,T},\qquad v_{k,T}=w_k\,\bar\partial\chi_T .
+\]
+The Fourier multiplier of $\bar\partial$ has modulus $|\xi|/2$, and the transform of $e^{ij\theta}\dd s$ has modulus $2\pi R|J_j(R|\xi|)|$. Therefore
+\begin{equation}\label{moments}
+\E_P|I_k|^2\le R^2\int\frac{J_{k+1}(R|\xi|)^2}{|\xi|^2}\dd\sigma,\qquad
+\E_P|O_{k,T}|^2\le2R^2\int\frac{J_{k-1}(R|\xi|)^2}{|\xi|^2}\dd\sigma+\frac{2}{\pi^2}\int\frac{|\widehat{v_{k,T}}|^2}{|\xi|^2}\dd\sigma .
+\end{equation}
+To justify this for the discontinuous functions $p_k$ and $\chi_Tw_k$, convolve them with a smooth probability density of small support, which multiplies the transforms by factors of modulus at most $1$, apply~\eqref{bartlett}, and use Fatou's lemma, since no point lies on $\partial D$.
+
+The function $v_{k,T}$ is smooth, supported in $T\le|z|\le2T$, with $|\nabla^lv_{k,T}|\le Ck^l(R/T)^kT^{-1-l}$ for $l\le4$. Hence $|\widehat{v_{k,T}}(\xi)|\le Ck^4(R/T)^kT(1+T|\xi|)^{-4}$. By \cref{lem:sigma}, splitting at the dyadic values of $T|\xi|$ and at $|\xi|=1$,
+\[
+\int\frac{T^2\,\dd\sigma(\xi)}{(1+T|\xi|)^8|\xi|^2}\le C,
+\]
+so the last term of~\eqref{moments} is at most $Ck^8(R/T)^{2k}$. Summing, and using~\eqref{bessel} and $R/T\le1/4$,
+\[
+\sum_{k\ge1}\frac{\E_P(|I_k|^2+|O_{k,T}|^2)}{k}
+\le C+CR\int\frac{\log(2+R|\xi|)}{|\xi|^3}\dd\sigma(\xi)\le CR\log R
+\]
+by~\eqref{integrable}, uniformly in $T$. The bound for $I_0$ follows from~\eqref{moments}, the first part of~\eqref{bessel} and~\eqref{integrable}: $\E_PI_0^2\le CR$.
+
+Finally, let $x\in D$ and $|y|>R$. Then $g(x-y)-g(-y)=-\log|1-x/y|=\operatorname{Re}\sum_{k\ge1}(x/y)^k/k$. The area terms in $I_k$ and in $O_{k,T}$, $k\ge1$, vanish by rotation symmetry, and there are finitely many points. Hence
+\[
+\X_D(h_T)=\operatorname{Re}\sum_{k\ge1}\frac{I_k\,O_{k,T}}{k},
+\]
+and $\E_P|\X_D(h_T)|$ is at most half the sum estimated above. Fatou's lemma and \cref{lem:field} give the claim.
+\end{proof}
+
+\section{Identification of the limit}\label{sec:identification}
+
+Let now $0<\beta\le2$ and let $P$ be as in \cref{thm:unique}.
+
+\subsection{Entropy and transfer}
+
+\phantomsection\label{nt:Ent}Write $\Ent(Q\mid G)=\int\log(\dd Q/\dd G)\,\dd Q$ for the relative entropy. For the conditional law $Q$ in~\eqref{dlr}, the measure $G_{m,R}$ is rotation invariant and $h$ is harmonic in $D$ with $h(0)=0$, so $\E_{G_{m,R}}\Y(h)=0$ by the mean value property. Jensen's inequality gives $Z\ge1$, and therefore $\Ent(Q\mid G_{m,R})\le-\beta\,\E_Q\Y(h)$. Averaging and using \cref{prop:cost},
+\begin{equation}\label{entropy}
+\E_P\Ent(Q\mid G_{m,R})\le\beta\,\E_P|\X_D(h)|\le CR\log R .
+\end{equation}
+This is the comparison of \cite[Claim~6.6]{BL}, with the right side bounded by \cref{prop:cost}. From~\eqref{conc} and the variational formula for relative entropy \cite[Corollary~4.15]{BLM}, for every law $Q'$ on configurations of $m\ge1$ points in $D$ and $0<t\le t_f$,
+\begin{equation}\label{transfer}
+\bigl|\E_{Q'}\Av^f_R-\E_{G_{m,R}}\Av^f_R\bigr|\le\frac{\Ent(Q'\mid G_{m,R})}{tA}+C_ft .
+\end{equation}
+For $m=0$ the left side is zero.
+
+\subsection{From the disk of area \texorpdfstring{$A$}{A} to the neutral gas}
+
+\begin{lemma}\label{lem:scaling}
+If $A/2\le m\le2A$ and $0<t\le t_f$, then with $s=\sqrt{m/A}$,
+\[
+\bigl|\E_{G_{m,R}}\Av^f_R-q_m\bigr|\le C_f|s-1|+\frac{C(m-A)^2}{tm}+C_ft .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:s}The map $z\mapsto sz$ sends $G_{m,R}$ to $G^b_{m,r_m}$ with $b=a/s^2$. Let $L(c)=\log\int_{B_{r_m}^m}|W|^\beta e^{-c\sum|z_i|^2}\dd Z$. For $c$ between $a$ and $b$ we have $c\ge a/2$ and, by~\eqref{poinhard},
+\[
+L''(c)=\Var_{G^c_{m,r_m}}\Bigl(\sum_i|z_i|^2\Bigr)\le\frac{4mr_m^2}{c}\le Cm^2 .
+\]
+Hence $\Ent(G^b_{m,r_m}\mid G_m)=L(a)-L(b)-(a-b)L'(b)\le Cm^2(a-b)^2\le C(m-A)^2$. By~\eqref{transfer} on the disk of area $m$,
+\[
+\bigl|\E_{G^b_{m,r_m}}\Av^f_{r_m}-q_m\bigr|\le\frac{C(m-A)^2}{tm}+C_ft .
+\]
+Substituting $x\mapsto sx$ in~\eqref{Av} shows that $\E_{G^b_{m,r_m}}\Av^f_{r_m}=\E_{G_{m,R}}\Av^{f(s\,\cdot)}_R$. Since $u\mapsto e^{-u}$ is $1$-Lipschitz on $[0,\infty)$, for every configuration $\Y$ of $m$ points
+\[
+\bigl|\Av^{f(s\,\cdot)}_R(\Y)-\Av^f_R(\Y)\bigr|\le\frac mA\int_{\R^2}|f(su)-f(u)|\,\dd u\le C_f|s-1| .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:unique}}{Theorem 1}}
+
+\begin{proof}
+Apply~\eqref{transfer} to the conditional law $Q$ and average. By~\eqref{entropy},
+\[
+\bigl|\E_P\Av^f_R(\X_D)-\E_P\bigl[\E_{G_{m,R}}\Av^f_R\bigr]\bigr|\le\frac{C\log R}{tR}+C_ft .
+\]
+By \cref{prop:cost}, $P(m\notin[A/2,2A])\le CR/A^2\to0$. On the remaining event $|s-1|\le|m-A|/A$, so \cref{lem:scaling} and \cref{prop:cost} give
+\[
+\E_P\bigl[\bigl|\E_{G_{m,R}}\Av^f_R-q_m\bigr|\,\ind_{\{A/2\le m\le2A\}}\bigr]\le C_f\frac{\sqrt{CR}}{A}+\frac{CR}{tA}+C_ft .
+\]
+By fact (c), $\sup_{m\ge A/2}|q_m-q|\to0$. Letting $R\to\infty$ and then $t\to0$ shows $\E_P\Av^f_R(\X_D)\to q$.
+
+If $f$ is supported in $B_l$, replacing $\X_D$ by $\X$ changes $\Av^f_R$ only for the centres $x$ within $l$ of $\partial D$, whose share of the area tends to $0$. \phantomsection\label{nt:rot}Let $\Rot P$ be the average over $\theta\in[0,2\pi]$ of the laws of $\X$ rotated by $\theta$ about the origin. Stationarity gives, for every $R$,
+\[
+\E_P\Av^f_R(\X)=\E_{\Rot P}\,e^{-\X(f)} .
+\]
+Hence $\E_{\Rot P}e^{-\X(f)}=q$. The law $\Gin$ satisfies all the hypotheses, by fact (a) and \cref{lem:hardhyp} with $x_N=0$, and it is rotation invariant; applying what we have shown to it gives $q=\E_{\Gin}e^{-\X(f)}$. These Laplace functionals, for all nonnegative $f\in C_c^\infty$, determine the law \cite[Chapter~9]{DVJ}, so $\Rot P=\Gin$.
+
+Each rotated copy of $P$ is stationary. If $I$ is an arc of angles of length in $(0,2\pi)$, then $\Gin=\Rot P$ is a mixture of the averages of the rotated copies over $I$ and over its complement, both stationary. By fact (e) the average over $I$ equals $\Gin$. Shrinking $I$ to the angle $0$ gives $P=\Gin$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:hard}}{Theorem 2}}
+
+\begin{proof}
+The laws of $\X_N-x_N$ are tight \cite{AS,Leb}. Every limit point satisfies the hypotheses of \cref{thm:unique} by \cref{lem:hardhyp}, hence equals $\Gin$.
+\end{proof}
+
+\section{A covariance inequality for radial potentials}\label{sec:poincare}
+
+\phantomsection\label{nt:dbarj}In this section $U\in C^2(\C)$ is real and radial about some point, $\bar\partial_j$ and $\partial_j$ are the Wirtinger derivatives in the $j$th variable, and \phantomsection\label{nt:a0}$\partial\bar\partial U=\Delta U/4\ge a_0>0$ everywhere. Let $\lambda$ be the law on $\C^n$ with density proportional to $|W|^\beta e^{-\sum_jU(z_j)}$, $0<\beta\le2$. \phantomsection\label{nt:br}We put $\br x=\sqrt{1+|x|^2}$.
+
+\begin{lemma}\label{lem:cov}
+Let $F,\Gamma$ be real $C^1$ functions on $\C^n$ such that they and their first derivatives have polynomial growth, with $F$ symmetric.
+\begin{enumerate}
+\item[(i)] $\displaystyle\Var_\lambda F\le\frac1{a_0}\,\E_\lambda\sum_j|\nabla_jF|^2$.
+\item[(ii)] If moreover $F$ is invariant under simultaneous rotations and $0<c<2\sqrt{a_0}$, then
+\begin{equation}\label{weighted}
+|\Cov_\lambda(F,\Gamma)|\le\frac{\bigl(\E_\lambda\sum_je^{2c\br{z_j}}|\bar\partial_jF|^2\bigr)^{1/2}\bigl(\E_\lambda\sum_je^{-2c\br{z_j}}|\bar\partial_j\Gamma|^2\bigr)^{1/2}}{a_0-c^2/4}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+For the gas in a disk with quadratic potential, (i) is \cite[Proposition~4.17]{BL}, and the proof follows their method: a shift by the Vandermonde factor, the $\bar\partial$ estimate of H\"ormander~\cite{Hor}, and a decomposition into rotation modes. For the soft quadratic gas an inequality of this kind, for symmetric functions and pair exponent at most $2$, is~\cite[Proposition~4.6]{Rosenzweig}, proved by a weighted $\bar\partial$ estimate and rotation invariance, with a better constant than the one (i) gives there; for $\beta=2$ see also~\cite{Chafai,Suzuki}.
+
+\begin{proof}
+By translation we may assume that $U$ is radial about the origin. Integrating $\Delta U\ge4a_0$ over disks shows $U(z)\ge U(0)+a_0|z|^2$.
+
+\emph{A regularised logarithm.} \phantomsection\label{nt:reg}Fix a smooth probability density $\vartheta$ supported in $(-2,-1)$, set $\vartheta_m(s)=\vartheta(s/m)/m$, and let $\ell_m(w)=\int\log\max(|w|,e^s)\,\vartheta_m(s)\,\dd s$. Then $\ell_m$ is smooth, $\ell_m(w)\ge\log|w|$ with equality for $|w|\ge e^{-m}$, and
+\begin{equation}\label{omega}
+\omega_m(w):=\partial\bar\partial\ell_m(w)=\frac{\vartheta_m(\log|w|)}{4|w|^2},\qquad0\le|w|^2\omega_m(w)\le\frac{\sup\vartheta}{4m}.
+\end{equation}
+\phantomsection\label{nt:Phi}Let $\Phi=\sum_jU(z_j)+(2-\beta)\sum_{i<j}\ell_m(z_i-z_j)$, let $\nu$ be the measure $e^{-\Phi}\dd Z$, normalised so that $\lambda_m=|W|^2\nu$ is a probability. The unnormalised density of $\lambda_m$ is at most $|W|^\beta e^{-\sum U}$ and tends to it as $m\to\infty$.
+
+\emph{The energy identity.} \phantomsection\label{nt:TS}On $L^2(\nu)$, with norm $\|\cdot\|$ and inner product $\br{\cdot,\cdot}$, let $Tu=(\bar\partial_ju)_j$ and $S(u_j)=(\bar\partial_iu_j-\bar\partial_ju_i)_{i<j}$ with maximal distributional domains, and $T^*$ the adjoint of $T$. For smooth compactly supported fields, commuting $\bar\partial_k$ past $T^*$ gives
+\begin{align}
+\mathcal Q(u,u):=\|T^*u\|^2+\|Su\|^2
+&=\sum_{j,k}\|\bar\partial_ju_k\|^2+\int\sum_k\partial\bar\partial U(z_k)|u_k|^2\,\dd\nu\notag\\
+&\quad+(2-\beta)\int\sum_{i<j}\omega_m(z_i-z_j)|u_i-u_j|^2\,\dd\nu\ \ge a_0\|u\|^2 .\label{bochner}
+\end{align}
+Smooth compactly supported fields are dense in $\operatorname{Dom}T^*\cap\operatorname{Dom}S$ for the form norm (cut off at scale $L$ and mollify), so~\eqref{bochner} holds there, and multiplication by bounded smooth functions of one variable with bounded derivatives preserves this domain.
+
+\emph{Solving $T^*u=h$.} For a function $H\in L^2(\lambda_m)$ with $\bar\partial_jH\in L^2(\lambda_m)$ put $h=WH$, so that $Th=W\bar\partial H$. We choose $H$ so that $h$ is orthogonal to the kernel of $T$. \phantomsection\label{nt:H}Expand $F(e^{i\theta}Z)=\sum_kF_k(Z)e^{ik\theta}$; here $F_{-k}=\overline{F_k}$. Let
+\[
+H=F_0-\E_{\lambda_m}F+2\sum_{k<0}F_k,\qquad\text{so that}\quad\operatorname{Re}H=F-\E_{\lambda_m}F .
+\]
+The kernel of $T$ consists of entire functions. Both $\nu$ and the permutations of the variables behave well: $\nu$ is invariant under permutations and rotations and $h$ is antisymmetric, so it suffices to test against antisymmetric entire $\zeta\in L^2(\nu)$. Such a $\zeta$ is divisible by $W$, hence its Taylor components of degree $k<d:=\deg W$ vanish; the component of degree $k$ transforms under rotations by $e^{ik\theta}$. The function $h$ contains only the rotation characters $e^{ik\theta}$ with $k\le d$. Thus only the component of degree $d$ of $\zeta$, a multiple of $W$, can pair with $h$, and $\br{h,W}=\E_{\lambda_m}(F_0-\E_{\lambda_m}F)=0$.
+
+By~\eqref{bochner}, $T^*$ is bounded below on $\operatorname{Dom}T^*\cap\ker S$, and since $\operatorname{ran}T\subset\ker S$ its range there is closed and dense in $(\ker T)^\perp$. Hence there is $u\in\ker S$ with $T^*u=h$, and then $\mathcal Q(u,v)=\br{W\bar\partial H,v}$ for all $v$ in the form domain.
+
+\emph{Part (i).} With $v=u$ we get $\|h\|^2=\br{W\bar\partial H,u}$, and by~\eqref{bochner} $a_0\|u\|^2\le\br{W\bar\partial H,u}$. Hence $\|u\|\le\|W\bar\partial H\|/a_0$ and $\E_{\lambda_m}|H|^2=\|h\|^2\le\E_{\lambda_m}\sum_j|\bar\partial_jH|^2/a_0$. Differentiation by $\bar\partial_j$ shifts the rotation mode by one, so the modes of $\bar\partial_jH$ are orthogonal and $\E_{\lambda_m}|\bar\partial_jH|^2\le4\,\E_{\lambda_m}|\bar\partial_jF|^2$. Since $\Var F\le\E|H|^2$ and $|\bar\partial_jF|^2=|\nabla_jF|^2/4$ for real $F$, this is (i) for $\lambda_m$. Let $m\to\infty$ by dominated convergence.
+
+\emph{Part (ii).} Now $H=F-\E_{\lambda_m}F$, and $\Cov_{\lambda_m}(F,\Gamma)=\br{T^*u,W\Gamma}=\br{u,W\bar\partial\Gamma}$. \phantomsection\label{nt:M}For $L>0$ let $M_j=\exp\bigl(cL\br{z_j}/(L+\br{z_j})\bigr)$ and test with $v=(M_j^2u_j)$. Then $M_j\ge1$, $|\nabla\log M_j|\le c$, and $M_j$ is Lipschitz with constant at most $ce^{cL}$. For a real multiplier, $\operatorname{Re}\,\bar\partial u\,\overline{\bar\partial(M^2u)}=|\bar\partial(Mu)|^2-|u|^2|\bar\partial M|^2$ pointwise, so the derivative terms lose at most $\frac{c^2}4\|Mu\|^2$. The real part of the pair term is
+\[
+|M_iu_i-M_ju_j|^2-(M_i-M_j)^2\operatorname{Re}(u_i\bar u_j),
+\]
+and by~\eqref{omega} the total loss there is at most $\delta_m\|Mu\|^2$, where $\delta_m=(2-\beta)(n-1)c^2e^{2cL}\sup\vartheta/(8m)$. Consequently
+\[
+\Bigl(a_0-\frac{c^2}4-\delta_m\Bigr)\|Mu\|^2\le\operatorname{Re}\mathcal Q(u,M^2u)\le\|MW\bar\partial F\|\,\|Mu\| ,
+\]
+and
+\[
+|\Cov_{\lambda_m}(F,\Gamma)|=|\br{Mu,M^{-1}W\bar\partial\Gamma}|\le\frac{\|MW\bar\partial F\|\,\|M^{-1}W\bar\partial\Gamma\|}{a_0-c^2/4-\delta_m}.
+\]
+Let $m\to\infty$ and then $L\to\infty$; the Gaussian decay of the density dominates.
+\end{proof}
+
+\section{Radial potentials: estimates in the bulk}\label{sec:radial}
+
+Let $V$, $\delta$ and $x_N$ be as in \cref{thm:radial}. \phantomsection\label{nt:blowup}Put $x_0=x_N$, $\rho_0=\rho(x_0)$ and change variables to $z=\sqrt{N\rho_0}\,(x-x_0)$. The density of particles becomes $\rho_N(z)=\rho(x)/\rho_0$, \phantomsection\label{nt:SN}the droplet becomes a disk $\mathcal S_N$ with centre $-b_N$, where $b_N=\sqrt{N\rho_0}\,x_0$, and the law has density proportional to $e^{-\beta H_N}$ with
+\[
+H_N(z_1,\dots,z_N)=\sum_{i<j}g(z_i-z_j)+\sum_iU_N(z_i),\qquad U_N(z)=NV\Bigl(x_0+\frac z{\sqrt{N\rho_0}}\Bigr),
+\]
+\phantomsection\label{nt:muN}and $\mu_N=\X_N-\ind_{\mathcal S_N}\rho_N\,\dd z$, where now $\X_N=\sum\delta_{z_i}$. Since $\Delta U_N=2\pi\rho_N$, we have $\beta\,\partial\bar\partial U_N\ge a_0:=\beta\kappa/(4\sup_{|x|\le r_V}\rho)>0$, so \cref{lem:cov} applies to this law with a constant independent of $N$. \phantomsection\label{nt:K}Let $\mathcal K_N$ be the set of $z$ with $|x|\le(1-\delta/4)r_V$.
+
+\newpage
+\begin{lemma}\label{lem:smooth}
+Let $C_1\ge1$. There are $C$ and $N_0$ such that for $N\ge N_0$, $1\le d\le C_1\sqrt N$ and every smooth $u$ supported in a disk of radius $d$ and in $\mathcal K_N$,
+\[
+\E|\mu_N(u)|^2\le C\|u\|_d^2,\qquad\|u\|_d=\max_{0\le k\le3}d^k\sup|\nabla^ku| .
+\]
+Moreover all moments of the number of points in unit disks inside $\mathcal K_N$ are bounded.
+\end{lemma}
+
+\begin{proof}
+This is Serfaty's bound for smooth statistics \cite[Corollary~2.1]{Serfaty} in the original variables. Her energy is $\frac12\sum_{i\ne j}g(x_i-x_j)+N\sum V(x_i)$ and her law $e^{-\beta H}$, as here. The assumptions of \cite[\S2]{Serfaty} hold: $V$ is smooth and grows at least quadratically, the droplet is a disk on which $\Delta V\ge\kappa$, and the effective potential grows quadratically away from it, because $rV'(r)-1=\int_{r_V}^r s\,\Delta V(s)\,\dd s$ for $r>r_V$. Write $u$ as a sum of a bounded number of functions supported in squares of side a small multiple of $d$, with the same norm up to a constant. For such a function, in the original variables, the scale is $l\approx d/\sqrt N$, enlarged to a large multiple of $N^{-1/2}$ when $d$ is bounded, and \cite[Corollary~2.1]{Serfaty} bounds an exponential moment of $|\sum\varphi(x_i)-N\int\varphi\,\dd\mu_\theta|/M$, where $\varphi(x)=u(z)$, $M=\max_{k\le3}l^k\sup|\nabla^k\varphi|$, and $\mu_\theta$ is the thermal equilibrium measure with $\theta=\beta N$. In the interior of the droplet $\mu_\theta=\rho+O(1/N)$ by \cite[(2.7)--(2.8)]{Serfaty}, which changes the centring by at most $C\sup|u|\,d^2/N$. This gives the variance bound. Applied to a smooth majorant of a unit disk, the exponential moment bound gives the last assertion.
+\end{proof}
+
+\phantomsection\label{nt:eta}Let $\eta_N$ be a smooth function, radial about $-b_N$, obtained by dilating a fixed profile, equal to $1$ where $|x|\le(1-\delta/2)r_V$ and to $0$ where $|x|\ge(1-\delta/3)r_V$. \phantomsection\label{nt:Theta}The charges near and beyond the edge act on the bulk through
+\[
+\Theta_N(z)=\int(1-\eta_N(y))\bigl(g(z-y)-g(-y)\bigr)\,\dd\mu_N(y).
+\]
+
+\begin{lemma}\label{lem:outer}
+For every $r>0$ and $k\ge0$, $\E\sup_{|z|\le r}|\nabla^k\Theta_N(z)|^2\to0$.
+\end{lemma}
+
+\begin{proof}
+Fix $z\in B_r$. The mean of $\X_N$ and the measure $\ind_{\mathcal S_N}\rho_N\,\dd z$ are radial about $-b_N$. On the support of $1-\eta_N$, the circle about $-b_N$ through $y$ encloses both $z$ and $0$ when $N$ is large, so the mean of $g(z-y)-g(-y)$ over it vanishes. Hence $\E\,\Theta_N(z)=0$. The test function $y\mapsto(1-\eta_N(y))(g(z-y)-g(-y))$ is smooth, vanishes near $0$ and $z$, and has gradient $O_r(1/N)$. By \cref{lem:cov}(i), $\E|\Theta_N(z)|^2\le C_r\,N\cdot N^{-2}$. Now $\Theta_N$ is harmonic in a neighbourhood of $\overline{B_r}$, so its derivatives there are bounded by its average modulus over a larger disk.
+\end{proof}
+
+\section{Translation invariance and the DLR equations}\label{sec:stationary}
+
+We keep the notation of \cref{sec:radial}. By \cref{lem:smooth} the laws of $\X_N$ are tight; let $P$ be a limit point. Arguments for translation invariance in two dimensions go back to~\cite{FP,Richthammer}, and for the gas in a disk it is proved in~\cite{Leb}. Here we integrate by parts along divergence free fields.
+
+\subsection{Infinitesimal translations}
+
+\phantomsection\label{nt:v}For a unit vector $e$ and $L\ge1$ let $\psi_L(z)=\chi(z/L)\,(e_1z_2-e_2z_1)$ and
+\[
+v_L=\rho_N^{-1}\,(\partial_2\psi_L,-\partial_1\psi_L).
+\]
+Then $\operatorname{div}(\rho_Nv_L)=0$, the field vanishes outside $B_{2L}$, equals $e/\rho_N$ on $B_L$, and $|\nabla^kv_L|\le C_kL^{-k}$ for $k\le13$ when $N$ is large. \phantomsection\label{nt:Dv}Let $D_v=\sum_iv(z_i)\cdot\nabla_i$ and $S_v=\beta D_vH_N-\sum_i\operatorname{div}v(z_i)$. Integration by parts gives
+\begin{equation}\label{ibp}
+\E\,D_vF=\E[F\,S_v],\qquad\E[S_vS_w]=\beta\,\E\,D_vD_wH_N-\E\sum_iv(z_i)\cdot\nabla\operatorname{div}w(z_i),
+\end{equation}
+the second identity being the first with $F=S_w$; the derivatives are bounded near collisions. The last term tends to $0$ for $v=v_L$, $w=v_M$, since $\rho_N\to1$ with derivatives of order $N^{-1/2}$.
+
+In $\mathcal S_N$ the potential $U_N$ is, up to a constant, the potential generated by $-\ind_{\mathcal S_N}\rho_N$. So along flows supported in the interior of $\mathcal S_N$, $H_N$ changes like $\frac12\iint_{x\ne y}g(x-y)\,\dd\mu_N\,\dd\mu_N$, and the flows preserve $\rho_N\,\dd z$. Differentiating twice,
+\begin{equation}\label{K}
+D_vD_wH_N=\frac12\iint_{x\ne y}K_{v,w}(x,y)\,\dd\mu_N(x)\,\dd\mu_N(y),
+\end{equation}
+\phantomsection\label{nt:Kvw}where
+\[
+K_{v,w}=(v(x)-v(y))^{t}\nabla^2g(x-y)\,(w(x)-w(y))+\nabla g(x-y)\cdot\bigl[(v\cdot\nabla)w(x)-(v\cdot\nabla)w(y)\bigr].
+\]
+This kernel is symmetric in $x,y$ and, for the fields above, bounded near the diagonal.
+
+\subsection{Two estimates}
+
+\begin{lemma}\label{lem:boxes}
+Let $Q_1,Q_2$ be squares of sides $d_1,d_2\ge1$ in $\mathcal K_N$ with $d_i\le C_1\sqrt N$, and let $\mathsf k$ be smooth, supported in $Q_1\times Q_2$ away from the diagonal, with $|\nabla_x^\alpha\nabla_y^\gamma\mathsf k|\le B\,d_1^{-|\alpha|}d_2^{-|\gamma|}$ for $|\alpha|+|\gamma|\le12$. Then $\E\bigl|\iint\mathsf k\,\dd\mu_N\,\dd\mu_N\bigr|\le CB$.
+\end{lemma}
+
+\noindent This is applied below to fields that move a large disk rigidly and return to rest outside a disk of twice the radius (\cref{fig:fields}).
+
+\begin{proof}
+Expand $\mathsf k$ in a Fourier series on enlarged squares, multiplied by smooth cut-offs equal to one on the projections of its support. \phantomsection\label{nt:pq}The coefficients indexed by $p,q\in\Z^2$ are at most $CB(1+|p|+|q|)^{-12}$. The double integral factorises into products of $\mu_N$ integrals of functions of norm $O((1+|p|)^3)$ and $O((1+|q|)^3)$, to which \cref{lem:smooth} and the Cauchy--Schwarz inequality apply. The series $\sum(1+|p|+|q|)^{-12}(1+|p|)^3(1+|q|)^3$ over $\Z^4$ converges.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[dashed] (0,0) circle (0.9);
+\draw[dashed] (0,0) circle (1.8);
+\draw[dashed] (0,0) circle (3.0);
+\foreach \x/\y in {-0.5/0.2,0.1/0.45,0.0/-0.35,-0.35/-0.25,0.3/0.05}{\draw[->,thick] (\x,\y)--+(0.42,0);}
+\node at (0,0.75) {\small $v_{L_1}$};
+\node at (0,1.45) {\small $v_{L_2}$};
+\node at (0,2.45) {\small $v_{L_3}$};
+\node[right,align=left] at (4.0,0) {$v_{L}$ moves $B_{L}$ rigidly (arrows)\\ and returns to rest outside $B_{2L}$.\\[4pt] With $L_j=8^jL_0$ the scores $S_{v_{L_j}}$\\ are nearly orthogonal.};
+\end{tikzpicture}
+\caption{The fields used for translation invariance, drawn schematically: the radii are not to scale.}
+\label{fig:fields}
+\end{figure}
+
+\begin{lemma}\label{lem:scores}
+For $L\ge4$ and $M\ge8L$, with $C$ independent of $L$ and $M$,
+\[
+\limsup_{N\to\infty}\E S_{v_L}^2\le C,\qquad\limsup_{N\to\infty}|\E\,S_{v_L}S_{v_M}|\le\frac{C}{M^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{ibp} and~\eqref{K} we must estimate $\E\iint K_{v,w}\,\dd\mu_N\dd\mu_N$. Split each factor as $\mu_N=\eta_N\mu_N+(1-\eta_N)\mu_N$. For $N$ large the fields are supported where $\eta_N=1$. A term with one variable weighted by $1-\eta_N$ involves the other variable in the supports of the fields, and the integration in the first variable gives first and second derivatives of $\Theta_N$; by \cref{lem:outer,lem:smooth} and Cauchy--Schwarz it tends to $0$. The term with both variables so weighted vanishes. It remains to treat the weight $\eta_N(x)\eta_N(y)$. All boxes below have side $O(\sqrt N)$, and after subdividing a box of side $d$ into a bounded number of boxes of side a small multiple of $d$ we may assume that they lie in $\mathcal K_N$.
+
+\emph{The case $v=w=v_L$.} Near the diagonal, $|x-y|\le2$, the two differences show $K=O(L^{-2})$. One of the points must be in $B_{2L}$, so this region is covered by $O(L^2)$ pairs of unit boxes, each contributing $O(L^{-2})$ by the moment bounds on counts. Away from the diagonal use a smooth dyadic partition according to $|x-y|\approx d$. For $1\le d\le8L$ cover by boxes of side $d$; there are $O((L/d)^2)$ pairs, and on each the hypotheses of \cref{lem:boxes} hold with $B=CL^{-2}$, since $v(x)-v(y)=O(d/L)$, $(v\cdot\nabla)v(x)-(v\cdot\nabla)v(y)=O(d/L^2)$, $\nabla^2g=O(d^{-2})$, $\nabla g=O(d^{-1})$, with the corresponding bounds for scaled derivatives. These terms add up to $O(\sum d^{-2})=O(1)$. For $d>8L$ one variable is in $B_{2L}$ and the other in a shell of radius about $d$, where the field vanishes; there $B=C(d^{-2}+1/(Ld))$, summable over dyadic $d>8L$; here \cref{lem:boxes} is applied with $x$-boxes of side $L$ and $y$-boxes of side $d$. Hence the total is bounded.
+
+\emph{The case $v=v_L$, $w=v_M$.} Here $K$ vanishes unless a point lies in $B_{2L}$, and $K$ is symmetric, so it suffices to take $x$ near $B_{2L}$ and to split according to $y$. For $y$ in $B_M$ (cut off smoothly, beyond radius $M/2$) both points are where $w=e/\rho_N$; then $w(x)-w(y)$ and $(v\cdot\nabla)w(x)-(v\cdot\nabla)w(y)$ are both $O(N^{-1/2}|x-y|)$, so $K=O(N^{-1/2})$ and this part tends to $0$ at fixed $L$, $M$. For $|y|\ge M/2$ we have $v(y)=0$ and
+\[
+K=v(x)^{t}\nabla^2g(x-y)(w(x)-w(y))+\nabla g(x-y)\cdot(v(x)\cdot\nabla)w(x).
+\]
+On the dyadic shells $|y|\approx d\ge M/2$, \cref{lem:boxes}, with $x$-boxes of side $L$ and $y$-boxes of side $d$, applies to the first term with $B=Cd^{-2}$, which sums to $O(M^{-2})$, and to the second with $B=CN^{-1/2}/d$, whose sum tends to $0$.
+\end{proof}
+
+\begin{proposition}\label{prop:stationary}
+The limit point $P$ is stationary.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:Lj}Let $f\ge0$ be smooth with compact support, $F=e^{-\X(f)}$, $L_j=8^jL_0$ for $1\le j\le J$, with $L_0$ so large that the support of $f$ lies in $B_{L_0}$, and $\bar S=J^{-1}\sum_jS_{v_{L_j}}$. There $v_{L_j}=e/\rho_N$, so by~\eqref{ibp}
+\[
+\E[F\bar S]=-\E\Bigl[F\sum_i\frac{e\cdot\nabla f(z_i)}{\rho_N(z_i)}\Bigr].
+\]
+By \cref{lem:scores}, $\limsup\E\bar S^2\le CJ^{-2}\bigl(J+\sum_{k\le J}kL_k^{-2}\bigr)\le C'/J$. Letting $N\to\infty$ along the subsequence, with uniform integrability from \cref{lem:smooth}, and then $J\to\infty$ gives $\E_P[e^{-\X(f)}\,\X(e\cdot\nabla f)]=0$. Applied to all translates of $f$, this says that $\E_Pe^{-\X(f(\cdot+se))}$ does not depend on $s$. Laplace functionals determine the law, so $P$ is stationary.
+\end{proof}
+
+\subsection{The hypotheses of \texorpdfstring{\cref{thm:unique}}{Theorem 1}}
+
+Passing to the limit in \cref{lem:smooth}, using $\rho_N\to1$ locally uniformly and Fatou's lemma, shows that $P$ has the smooth variance bound~\eqref{V}. With \cref{prop:stationary}, $P$ has intensity one, and \cref{lem:field} applies.
+
+\begin{proposition}\label{prop:dlr}
+The limit point $P$ satisfies the DLR equations.
+\end{proposition}
+
+\begin{proof}
+For $N$ large, $D\subset\mathcal S_N$, and the law of the points in $D$ given the others has density on $D^m$ proportional to $e^{-\beta H_N}$. Writing $U_N$ in $D$ as the potential of $-\ind_{\mathcal S_N}\rho_N$ and splitting that measure into the parts in $D$ and outside, this density is
+\[
+|W|^\beta\exp\Bigl(-a\sum_i|z_i|^2-\beta\sum_i\bigl(h_N(z_i)+\epsilon_N(z_i)\bigr)\Bigr),
+\]
+\phantomsection\label{nt:hN}where $h_N(z)=\int_{D^c}(g(z-y)-g(-y))\,\dd\mu_N(y)$ and $\epsilon_N=-g*((\rho_N-1)\ind_D)+{}$constant tends to $0$ uniformly on $D$. Let $h_{N,T}$ be $h_N$ with the factor $\chi_T$ inserted, $T\ge4R$. Then
+\[
+h_N-h_{N,T}=\int(1-\chi_T)\,\eta_N\,(g(\cdot-y)-g(-y))\,\dd\mu_N(y)+\Theta_N
+\]
+for $N$ large. The last term tends to $0$ by \cref{lem:outer}. The integral is a sum over dyadic shells of radius $d\ge T$, $d=O(\sqrt N)$, of statistics whose test functions have norm $O_R(1/d)$ at scale $d$; \cref{lem:smooth} and harmonicity in the variable of $h$ give
+\[
+\bigl(\E\sup_D|h_N-h_{N,T}|^2\bigr)^{1/2}\le\frac{C_R}{T}+o(1)\qquad(N\to\infty).
+\]
+Replacing $h_N+\epsilon_N$ by $h_{N,T}$ changes the conditional density by a factor between $e^{-2\beta m\tau}$ and $e^{2\beta m\tau}$, where $\tau=\sup_D|h_N+\epsilon_N-h_{N,T}|$, and $m$ is tight. At fixed $T$, $h_{N,T}$ differs by $o(1)$ from a sum over the points of $\X_N$ outside $D$, which depends continuously on the configuration when no point lies on $\partial D$. So the conditional identity, tested against bounded continuous functions of the configuration inside and outside $D$, passes to the limit with an error that tends to $0$ as $T\to\infty$. Since $h_T\to h$ almost surely, this gives~\eqref{dlr}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:radial}]
+By \cref{prop:stationary,prop:dlr} every limit point satisfies the hypotheses of \cref{thm:unique}, hence equals $\Gin$. The estimates are uniform over $|x_N|\le(1-\delta)r_V$, and tightness gives the convergence.
+\end{proof}
+
+\section{The rate for the quartic gas}\label{sec:rate}
+
+\begin{proof}[Proof of \cref{thm:rate}]
+\phantomsection\label{nt:rateF}Let $F(Z)$ be the average over $\theta$ of $\exp(-\sum_jf(e^{i\theta}z_j))$. The laws $\lambda_t$ are rotation invariant, so $\E_{\lambda_t}e^{-\X(f)}=\E_{\lambda_t}F$. They have the form of \cref{sec:poincare} with $U(z)=\beta\bigl(\frac\pi2|z|^2+\frac{t\pi^2}{2n}|z|^4\bigr)$, so $\partial\bar\partial U\ge a$. \phantomsection\label{nt:Gam}With $\Gamma(Z)=\frac{\pi^2}{2n}\sum_j|z_j|^4$,
+\begin{equation}\label{deriv}
+\frac{\dd}{\dd t}\E_{\lambda_t}F=-\beta\,\Cov_{\lambda_t}(F,\Gamma).
+\end{equation}
+\phantomsection\label{nt:Mf}Let $M_f$ be the supremum of the operator norm of the Hessian of $f$. Since $f\ge0$, Taylor's formula at $z-\nabla f/M_f$ gives $|\nabla f|^2\le2M_ff$ (and $f=0$ if $M_f=0$). Hence, for $s=\sum_jf(e^{i\theta}z_j)$, the sum of the squared gradients of $e^{-s}$ is at most $2M_fse^{-2s}$, which is bounded. Only the variables with $|z_j|<R_f$, a radius containing the support of $f$, contribute, so by Jensen's inequality $\sum_je^{2c\br{z_j}}|\bar\partial_jF|^2\le C_f$ pointwise. On the other hand $|\bar\partial_j|z_j|^4|=2|z_j|^3$, so
+\[
+\sum_je^{-2c\br{z_j}}|\bar\partial_j\Gamma|^2\le\frac{\pi^4}{n}\sup_{r\ge0}r^6e^{-2cr}.
+\]
+Take $c=\min(1,\sqrt a)$ in \cref{lem:cov}(ii). Then $|\Cov_{\lambda_t}(F,\Gamma)|\le C_fn^{-1/2}$, and integrating~\eqref{deriv} from $0$ to $t$ proves the theorem.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\subsection*{Larger inverse temperature}
+\Cref{prop:cost} holds for every $\beta>0$. The restriction $\beta\le2$ enters \cref{thm:unique} through facts (b), (c) and (e) of \cref{sec:setting}, which~\cite{BL} states for $\beta\le2$. The same restriction is visible in the energy identity~\eqref{bochner} used here: its pair term carries the factor $2-\beta$, which is negative for $\beta>2$, and the Poincar\'e inequality of \cref{lem:cov} is then no longer available by this argument. For $\beta>2$, is a stationary solution of the DLR equations with the smooth variance bound unique? A concentration estimate like~\eqref{conc}, together with control of the neutral gas, would be a natural route.
+
+\subsection*{General potentials}
+Let $V$ be smooth, not necessarily radial, with $\Delta V>0$. Does \cref{thm:radial} hold at interior points of the droplet? Serfaty's bounds cover this case. The proof of \cref{lem:cov} stops at the step that solves $T^*u=WH$. There the right-hand side is shown to be orthogonal to the entire functions by comparing rotation modes, and these are not orthogonal for a law that is not rotation invariant. \Cref{lem:outer} also uses rotation invariance, to show that the mean of the far field vanishes. By \cref{thm:unique} it suffices to prove that bulk limit points are stationary and satisfy the DLR equations.
+
+\subsection*{Weaker convexity}
+One expects that only the behaviour of $V$ on the droplet and the usual growth condition matter. The argument needs $\Delta V\ge\kappa$ on the whole plane because \cref{lem:cov} takes the positive lower bound of $\partial\bar\partial U$ in the energy identity~\eqref{bochner} at every point, including positions of particles far outside the droplet. Can this be replaced by an estimate that the particles rarely go there?
+
+\subsection*{Rates and the boundary}
+Can the bound of \cref{prop:cost} be improved to $O(R)$? The logarithm comes from the sum over angular modes in~\eqref{bessel}, where only the second moments of the spectral measure from \cref{lem:sigma} are used. Is there a rate in \cref{thm:hard} and \cref{thm:radial}, to $\Gin$? \Cref{thm:rate} compares two finite gases at the centre, but the proofs of convergence go through limit points and give no rate. Finally, nothing here applies to points $x_N$ at distance $o(\sqrt N)$ from the boundary of the droplet, where the estimates of~\cite{Leb,Serfaty} are not available and the limit need not be stationary.
+
+\clearpage
+\section*{Code and data availability}
+No datasets were analysed. The points in \cref{fig:windows} come from a short Metropolis simulation of~\eqref{softlaw} with $N=1500$ and $600$ sweeps; the figure is an illustration and no proof uses it. The source of the paper, the sampling program \texttt{sample.py}, the sampled points and the program \texttt{figures.py} that draws \cref{fig:windows} are at \url{https://github.com/yspennstate/two-dimensional-plasma-bulk-local-limits}. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Jeanne Boursier and Thomas Lebl\'e, whose paper raises the questions treated here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the questions of~\cite[\S1.3]{BL} on other centres and radial potentials were taken, and directed the work of the agents. Results known before this work include the convergence at bounded centres for the gas in a disk and the uniqueness of good solutions of the DLR equations~\cite{BL}. Also known are the DLR equations and translation invariance of bulk limit points~\cite{Leb}, and the fluctuation bounds of~\cite{Serfaty}; \cref{thm:unique,thm:hard,thm:radial,thm:rate} are the contribution of this paper.
+
+OpenAI Codex agents developed the angular moment bound for the cost of the boundary, the flow argument for translation invariance under quadratic confinement and the weighted covariance estimate, at $\beta=1$. A Claude (Anthropic) agent checked these arguments, extended them to the ranges stated here, isolated \cref{thm:unique}, and prepared the manuscript. A second Claude (Anthropic) agent then checked the proofs against the cited sources.
+
+No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[AHM]{AHM} Y.~Ameur, H.~Hedenmalm and N.~Makarov, \emph{Berezin transform in polynomial Bergman spaces}, Comm. Pure Appl. Math. \textbf{63} (2010), 1533--1584.
+\bibitem[AS]{AS} S.~Armstrong and S.~Serfaty, \emph{Local laws and rigidity for Coulomb gases at any temperature}, Ann. Probab. \textbf{49} (2021), 46--121. \url{https://arxiv.org/abs/1906.09848}.
+\bibitem[Ass]{Assiotis} T.~Assiotis, \emph{Uniqueness for DLR equations of $\mathrm{Sine}_\beta$}, \url{https://arxiv.org/abs/2609.06832}, 2026.
+\bibitem[BBNY]{BBNY} R.~Bauerschmidt, P.~Bourgade, M.~Nikula and H.-T.~Yau, \emph{The two-dimensional Coulomb plasma: quasi-free approximation and central limit theorem}, Adv. Theor. Math. Phys. \textbf{23} (2019), 841--1002.
+\bibitem[Ber]{Berman} R.~J.~Berman, \emph{Determinantal point processes and fermions on complex manifolds: bulk universality}, \url{https://arxiv.org/abs/0811.3341}.
+\bibitem[BL]{BL} J.~Boursier and T.~Lebl\'e, \emph{Existence of a fluid phase for the two-dimensional one-component plasma}, \url{https://arxiv.org/abs/2611.17174}, version 1, 2026.
+\bibitem[BLM]{BLM} S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration inequalities: a nonasymptotic theory of independence}, Oxford University Press, 2013.
+\bibitem[DVJ]{DVJ} D.~J.~Daley and D.~Vere-Jones, \emph{An introduction to the theory of point processes}, Vols.~I and II, 2nd ed., Springer, 2003 and 2008.
+\bibitem[FP]{FP} J.~Fr\"ohlich and C.-E.~Pfister, \emph{On the absence of spontaneous symmetry breaking and of crystalline ordering in two-dimensional systems}, Comm. Math. Phys. \textbf{81} (1981), 277--298.
+\bibitem[Gin]{Gin} J.~Ginibre, \emph{Statistical ensembles of complex, quaternion, and real matrices}, J. Math. Phys. \textbf{6} (1965), 440--449.
+\bibitem[H\"or]{Hor} L.~H\"ormander, \emph{$L^2$ estimates and existence theorems for the $\bar\partial$ operator}, Acta Math. \textbf{113} (1965), 89--152.
+\bibitem[Leb]{Leb} T.~Lebl\'e, \emph{DLR equations, number-rigidity and translation-invariance for infinite-volume limit points of the 2DOCP}, \url{https://arxiv.org/abs/2410.04958}, version 1, 2024.
+\bibitem[Ric]{Richthammer} T.~Richthammer, \emph{Translation-invariance of two-dimensional Gibbsian point processes}, Comm. Math. Phys. \textbf{274} (2007), 81--122.
+\bibitem[Cha]{Chafai} D.~Chafa\"{\i}, \emph{An optimal Poincar\'e inequality for the complex Ginibre log-gas}, \url{https://arxiv.org/abs/2608.19358}, version 2, 2026.
+\bibitem[Ros]{Rosenzweig} M.~Rosenzweig, \emph{Uniform logarithmic Sobolev inequalities for the 2D Coulomb gas at the diffusive temperature scale}, \url{https://arxiv.org/abs/2608.24863}, version 2, 2026.
+\bibitem[Suz]{Suzuki} K.~Suzuki, \emph{Spectral gap for unlabelled Ginibre interacting Brownian motion}, \url{https://arxiv.org/abs/2608.17437}, version 1, 2026.
+\bibitem[Ser]{Serfaty} S.~Serfaty, \emph{Gaussian fluctuations and free energy expansion for Coulomb gases at any temperature}, \url{https://arxiv.org/abs/2003.11704}, version 6.
+\bibitem[Ste]{Stein} E.~M.~Stein, \emph{Harmonic analysis: real-variable methods, orthogonality, and oscillatory integrals}, Princeton University Press, 1993.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$\beta$, $g$ & inverse temperature; the kernel $-\log|x|$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
+$C$, $c$, $O(\cdot)$, $o(\cdot)$ & positive constants and Landau symbols & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\
+$N$, $\Sigma_N$, $\X_N$, $\mathrm{Leb}$ & number of particles, disk of area $N$, empirical point measure, area measure & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:hard]{p.~\pageref*{nt:hard}}}\\
+$\X_N-x$ & configuration seen from $x$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:shift]{p.~\pageref*{nt:shift}}}\\
+bulk & points at distance of order $\sqrt N$ from $\partial\Sigma_N$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:bulk]{p.~\pageref*{nt:bulk}}}\\
+$B_r$ & open disk of radius $r$ about $0$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}}\\
+$\|\varphi\|_r$ & scale invariant $C^3$ norm & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+$\|u\|_d$ & the same norm for a function supported in a disk of radius $d$ & \mbox{\cref{sec:radial}} & Lem.~\ref*{lem:smooth}, \mbox{\hyperref[lem:smooth]{p.~\pageref*{lem:smooth}}}\\
+$\X$, $P$, stationary & point process, its law, translation invariance & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:pp]{p.~\pageref*{nt:pp}}}\\
+$\Y(f)$ & integral of $f$ against a point measure $\Y$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:test]{p.~\pageref*{nt:test}}}\\
+smooth variance bound, $C_0$ & uniform bound on variances of smooth statistics & \mbox{\cref{sec:intro}} & Eq.~\eqref{V}, \mbox{\hyperref[V]{p.~\pageref*{V}}}, \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+$\Gin$ & the plasma state of Boursier and Lebl\'e, limit at the centre & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Gin]{p.~\pageref*{nt:Gin}}}\\
+$\R$, $\C$ & reals; complex numbers, identified with $\R^2$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
+$\E$, $\Var$ & expectation, variance (a subscript names the law) & \mbox{\cref{sec:setting}} & Eq.~\eqref{poinhard}, \mbox{\hyperref[poinhard]{p.~\pageref*{poinhard}}}\\
+$\Cov_\lambda$ & covariance under the law $\lambda$ & \mbox{\cref{sec:poincare}} & Eq.~\eqref{weighted}, \mbox{\hyperref[weighted]{p.~\pageref*{weighted}}}\\
+$\ind_D$, $\ind_{D^c}$, $\overline D$ & indicator functions of $D$ and its complement; closure of $D$ & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:pk]{p.~\pageref*{nt:pk}}}, \mbox{\hyperref[lem:field]{p.~\pageref*{lem:field}}}\\
+$\Delta$ & Laplacian & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:soft]{p.~\pageref*{nt:soft}}}\\
+$\nabla_i$ & gradient in the $i$th variable & \mbox{\cref{sec:setting}} & Eq.~\eqref{poinhard}, \mbox{\hyperref[poinhard]{p.~\pageref*{poinhard}}}\\
+$V$, $\kappa$ & radial potential and lower bound of $\Delta V$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:soft]{p.~\pageref*{nt:soft}}}\\
+$\rho$, $r_V$, droplet & equilibrium density $\Delta V/2\pi$ and radius of its support & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:droplet]{p.~\pageref*{nt:droplet}}}\\
+$\delta$, $x_N$ & distance parameter from the edge; observation points & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:radial}, \mbox{\hyperref[thm:radial]{p.~\pageref*{thm:radial}}}\\
+$\lambda_t$, $n$ & quartic gas of $n$ particles at parameter $t$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:quartic]{p.~\pageref*{nt:quartic}}}\\
+$W$ & Vandermonde product $\prod_{i<j}(z_i-z_j)$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:vdm]{p.~\pageref*{nt:vdm}}}, \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+$a$ & quadratic coefficient $\pi\beta/2$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}}\\
+$G^c_{m,R}$, $G_{m,R}$, $G_{0,R}$, $G_m$, $r_m$ & finite gases in a disk; neutral gas of $m$ points and its radius & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:gas]{p.~\pageref*{nt:gas}}}\\
+$\ell$, $\ell_0$, $c_\varphi$ & length scale, its lower limit and norm constant in the estimate of~\cite{Leb} & \mbox{\cref{sec:hard}} & Sec.~\ref*{sec:hard}, \mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}\\
+$F_D$, $M_D$, $h^{(n)}$, $\widetilde\chi_n$ & inner energy, exterior interaction, approximating field and cut-off (proof of Lem.~\ref*{lem:hardhyp}) & \mbox{\cref{sec:hard}} & Sec.~\ref*{sec:hard}, \mbox{\hyperref[nt:Leb]{p.~\pageref*{nt:Leb}}}\\
+$D$, $R$, $A$ & observation disk $B_R$, its radius and area & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}}\\
+$\X_D$, $m$ & restriction to $D$ and number of points in $D$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:YD]{p.~\pageref*{nt:YD}}}\\
+$\mu$ & centred measure $\X-\mathrm{Leb}$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\
+$\chi$, $\chi_T$ & radial cut-off and its dilation & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$h_T$, $h$ & truncated and limiting field of the exterior & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
+$u_x$, $C_k$ & difference of two cut-offs of the kernel and its derivative bounds (proof of Lem.~\ref*{lem:field}) & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:ux]{p.~\pageref*{nt:ux}}}\\
+$Q$, $Z$ & conditional law in $D$ and its normalising constant & \mbox{\cref{sec:setting}} & Eq.~\eqref{dlr}, \mbox{\hyperref[dlr]{p.~\pageref*{dlr}}}\\
+$\Av^f_R$, $\theta$ & Laplace functional averaged over centres and rotation angles & \mbox{\cref{sec:setting}} & Eq.~\eqref{Av}, \mbox{\hyperref[Av]{p.~\pageref*{Av}}}\\
+$t$, $t_f$, $C_f$ & tilt parameter and constants depending on $f$ & \mbox{\cref{sec:setting}} & Eq.~\eqref{conc}, \mbox{\hyperref[conc]{p.~\pageref*{conc}}}, \mbox{\hyperref[nt:Av]{p.~\pageref*{nt:Av}}}\\
+$q_m$, $q$ & neutral mean of $\Av$ and its limit & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+$\sigma$, $\widehat u$, $\xi$ & spectral measure, Fourier transform, frequency & \mbox{\cref{sec:cost}} & Eq.~\eqref{bartlett}, \mbox{\hyperref[bartlett]{p.~\pageref*{bartlett}}}, \mbox{\hyperref[nt:hat]{p.~\pageref*{nt:hat}}}\\
+$J_j$ & Bessel function of order $j$ & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$p_k$, $w_k$, $I_k$, $O_{k,T}$ & interior and exterior powers and their centred integrals & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:pk]{p.~\pageref*{nt:pk}}}\\
+$\bar\partial$, $\dd s$, $v_{k,T}$ & Wirtinger derivative, arc length, cut-off error term & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:dbar]{p.~\pageref*{nt:dbar}}}\\
+$\Ent$ & relative entropy & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:Ent]{p.~\pageref*{nt:Ent}}}\\
+$s$, $L(c)$ & dilation factor $\sqrt{m/A}$; log normalising constant & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
+$\Rot P$ & average of $P$ over rotations & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:rot]{p.~\pageref*{nt:rot}}}\\
+$\lambda$ (Sec.~\ref*{sec:poincare}), $n$ & law of $n$ particles in a radial potential & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:a0]{p.~\pageref*{nt:a0}}}\\
+$F$, $\Gamma$ (Lem.~\ref*{lem:cov}) & general test functions of the covariance inequality & \mbox{\cref{sec:poincare}} & Lem.~\ref*{lem:cov}, \mbox{\hyperref[lem:cov]{p.~\pageref*{lem:cov}}}\\
+$U$, $\bar\partial_j$, $\partial_j$ & one particle potential, Wirtinger derivatives & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:dbarj]{p.~\pageref*{nt:dbarj}}}\\
+$a_0$ & lower bound of $\partial\bar\partial U$ & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:a0]{p.~\pageref*{nt:a0}}}\\
+$\br x$, $c$ & $\sqrt{1+|x|^2}$ and the weight exponent & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:br]{p.~\pageref*{nt:br}}}, \mbox{\hyperref[weighted]{p.~\pageref*{weighted}}}\\
+$\vartheta_m$, $\ell_m$, $\omega_m$ & smoothing density, regularised logarithm, its Levi form & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:reg]{p.~\pageref*{nt:reg}}}\\
+$\Phi$, $\nu$, $\lambda_m$ & auxiliary potential and measures & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}}\\
+$T$, $S$, $T^*$, $\br{\cdot,\cdot}$ & $\bar\partial$ operators and adjoint; inner product in $L^2(\nu)$ & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:TS]{p.~\pageref*{nt:TS}}}\\
+$\mathcal Q$ & energy form & \mbox{\cref{sec:poincare}} & Eq.~\eqref{bochner}, \mbox{\hyperref[bochner]{p.~\pageref*{bochner}}}\\
+$F_k$, $H$, $h=WH$, $d$, $\zeta$ & rotation modes, source functions, degree of $W$, antisymmetric entire function (only in this proof) & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$M_j$, $L$, $\delta_m$ & multiplier, its cap, and the error term & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+$x_0$, $\rho_0$, $\rho_N$, $z$ & centre, its density, rescaled density and variable & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:blowup]{p.~\pageref*{nt:blowup}}}\\
+$\mathcal S_N$, $b_N$, $H_N$, $U_N$ & rescaled droplet, its centre offset, energy, potential & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:SN]{p.~\pageref*{nt:SN}}}\\
+$\mu_N$ & centred measure at finite $N$ & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:muN]{p.~\pageref*{nt:muN}}}\\
+$\mathcal K_N$ & bulk region $|x|\le(1-\delta/4)r_V$ & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$C_1$, $N_0$, $d$ & range of side lengths and of $N$ in the variance estimate & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[lem:smooth]{p.~\pageref*{lem:smooth}}}\\
+$Q_1$, $Q_2$, $d_i$, $B$, $\mathsf k$ & squares, their sides, the bound on a kernel and the kernel in the product estimate & \mbox{\cref{sec:stationary}} & Lem.~\ref*{lem:boxes}, \mbox{\hyperref[lem:boxes]{p.~\pageref*{lem:boxes}}}\\
+$p$, $q$, $\Z^2$ & Fourier indices in the product estimate; integer lattice & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:pq]{p.~\pageref*{nt:pq}}}\\
+$\eta_N$, $\Theta_N$ & cut-off near the edge and field of the outer charges & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}, \mbox{\hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}}\\
+$e$, $\psi_L$, $v_L$ & direction, stream function, translation field & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+$D_v$, $S_v$ & derivative along $v$ and the associated score & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Dv]{p.~\pageref*{nt:Dv}}}\\
+$K_{v,w}$ & kernel of the second variation & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Kvw]{p.~\pageref*{nt:Kvw}}}\\
+$L_0$, $L_j$, $J$, $\bar S$ & separated scales, their number and the average score & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Lj]{p.~\pageref*{nt:Lj}}}\\
+$h_N$, $h_{N,T}$, $\epsilon_N$ & finite $N$ exterior field, its truncation, density error & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:hN]{p.~\pageref*{nt:hN}}}\\
+$F$, $\Gamma$ (Sec.~\ref*{sec:rate}) & rotation average of $e^{-\X(f)}$; quartic perturbation & \mbox{\cref{sec:rate}} & Sec.~\ref*{sec:rate}, \mbox{\hyperref[nt:rateF]{p.~\pageref*{nt:rateF}}}, \mbox{\hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}}\\
+$M_f$, $R_f$ & bound on the Hessian of $f$; radius containing its support & \mbox{\cref{sec:rate}} & Sec.~\ref*{sec:rate}, \mbox{\hyperref[nt:Mf]{p.~\pageref*{nt:Mf}}}\\
+\end{longtable}
+
+\end{document}
