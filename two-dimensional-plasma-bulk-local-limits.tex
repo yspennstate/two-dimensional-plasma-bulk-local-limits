@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We study the two-dimensional one-component plasma at inverse temperature $\beta\le2$. A stationary point process that satisfies the canonical DLR equations and a variance bound for smooth linear statistics is the state $\Gin$ of Boursier and Lebl\'e. Consequently, for the gas confined to a disk, the configuration seen from any sequence of bulk points converges to $\Gin$. The same holds, after rescaling by the local density, in the inner part of the droplet for smooth radial confining potentials whose Laplacian is bounded below by a positive constant. For $\beta\le2$ this answers the question of Boursier and Lebl\'e on other centres, and in part their question on radial potentials. The main estimate bounds the mean interaction between a disk of radius $R$ and its exterior by $O(R\log R)$. For the potential $(|x|^2+t|x|^4)/2$ we also show that at the centre the Laplace functionals differ from those for $t=0$ by $O(N^{-1/2})$.
+We study the two-dimensional one-component plasma at inverse temperature $\beta\le2$. A stationary point process that satisfies the canonical DLR equations and a variance bound for smooth linear statistics is the state $\Gin$ of Boursier and Lebl\'e. Consequently, for the gas confined to a disk, the configuration seen from any sequence of bulk points converges to $\Gin$. The same holds, after rescaling by the local density, in the inner part of the droplet for smooth radial confining potentials whose Laplacian is bounded below by a positive constant. For $\beta\le2$ this answers the question of Boursier and Lebl\'e on other centres, and in part their question on radial potentials. The main estimate bounds the mean interaction between a disk of radius $R$ and its exterior by $O(R\log R)$. For the potential $(|x|^2+t|x|^4)/2$ with $0\le t\le1$ we also show that at the centre the Laplace functionals differ from those for $t=0$ by $O(N^{-1/2})$.
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.} Primary 82B05; Secondary 60G55, 60K35, 82D10.
@@ -672,13 +672,13 @@ Symbol & Meaning & Section & Definition\\
 \endlastfoot
 $\beta$, $g$ & inverse temperature; the kernel $-\log|x|$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
 $C$, $c$, $O(\cdot)$, $o(\cdot)$ & positive constants and Landau symbols & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\
-$N$, $\Sigma_N$, $\X_N$, $\mathrm{Leb}$ & number of particles, disk of area $N$, empirical point measure, area measure & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:hard]{p.~\pageref*{nt:hard}}}\\
+$N$, $\Sigma_N$, $\X_N$, $\mathrm{Leb}$ & number of particles, disk of area $N$, empirical point measure, area measure; $x_i$ particle positions, $\delta_{x_i}$ unit mass at $x_i$, $F_N$ energy of the $N$ particles & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:hard]{p.~\pageref*{nt:hard}}}\\
 $\X_N-x$ & configuration seen from $x$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:shift]{p.~\pageref*{nt:shift}}}\\
 bulk & points at distance of order $\sqrt N$ from $\partial\Sigma_N$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:bulk]{p.~\pageref*{nt:bulk}}}\\
 $B_r$ & open disk of radius $r$ about $0$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}}\\
 $\|\varphi\|_r$ & scale invariant $C^3$ norm & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
 $\|u\|_d$ & the same norm for a function supported in a disk of radius $d$ & \mbox{\cref{sec:radial}} & Lem.~\ref*{lem:smooth}, \mbox{\hyperref[lem:smooth]{p.~\pageref*{lem:smooth}}}\\
-$\X$, $P$, stationary & point process, its law, translation invariance & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:pp]{p.~\pageref*{nt:pp}}}\\
+$\X$, $P$, stationary & point process, its law, translation invariance; $\varrho$ intensity of $P$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:pp]{p.~\pageref*{nt:pp}}}\\
 $\Y(f)$ & integral of $f$ against a point measure $\Y$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:test]{p.~\pageref*{nt:test}}}\\
 smooth variance bound, $C_0$ & uniform bound on variances of smooth statistics & \mbox{\cref{sec:intro}} & Eq.~\eqref{V}, \mbox{\hyperref[V]{p.~\pageref*{V}}}, \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
 $\Gin$ & the plasma state of Boursier and Lebl\'e, limit at the centre & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Gin]{p.~\pageref*{nt:Gin}}}\\
@@ -703,16 +703,16 @@ $\mu$ & centred measure $\X-\mathrm{Leb}$ & \mbox{\cref{sec:setting}} & Sec.~\re
 $\chi$, $\chi_T$ & radial cut-off and its dilation & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
 $h_T$, $h$ & truncated and limiting field of the exterior & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
 $u_x$, $C_k$ & difference of two cut-offs of the kernel and its derivative bounds (proof of Lem.~\ref*{lem:field}) & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:ux]{p.~\pageref*{nt:ux}}}\\
-$Q$, $Z$ & conditional law in $D$ and its normalising constant & \mbox{\cref{sec:setting}} & Eq.~\eqref{dlr}, \mbox{\hyperref[dlr]{p.~\pageref*{dlr}}}\\
+$Q$, $Z$ & conditional law in $D$ and its normalising constant; $Q'$ a comparison law in $D$ & \mbox{\cref{sec:setting}} & Eq.~\eqref{dlr}, \mbox{\hyperref[dlr]{p.~\pageref*{dlr}}}\\
 $\Av^f_R$, $\theta$ & Laplace functional averaged over centres and rotation angles & \mbox{\cref{sec:setting}} & Eq.~\eqref{Av}, \mbox{\hyperref[Av]{p.~\pageref*{Av}}}\\
 $t$, $t_f$, $C_f$ & tilt parameter and constants depending on $f$ & \mbox{\cref{sec:setting}} & Eq.~\eqref{conc}, \mbox{\hyperref[conc]{p.~\pageref*{conc}}}, \mbox{\hyperref[nt:Av]{p.~\pageref*{nt:Av}}}\\
 $q_m$, $q$ & neutral mean of $\Av$ and its limit & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
-$\sigma$, $\widehat u$, $\xi$ & spectral measure, Fourier transform, frequency & \mbox{\cref{sec:cost}} & Eq.~\eqref{bartlett}, \mbox{\hyperref[bartlett]{p.~\pageref*{bartlett}}}, \mbox{\hyperref[nt:hat]{p.~\pageref*{nt:hat}}}\\
+$\sigma$, $\widehat u$, $\xi$ & spectral measure, Fourier transform, frequency; $\varphi_s=\varphi(\cdot/s)$ a dilated bump, $\xi_0$ any frequency & \mbox{\cref{sec:cost}} & Eq.~\eqref{bartlett}, \mbox{\hyperref[bartlett]{p.~\pageref*{bartlett}}}, \mbox{\hyperref[nt:hat]{p.~\pageref*{nt:hat}}}\\
 $J_j$ & Bessel function of order $j$ & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
 $p_k$, $w_k$, $I_k$, $O_{k,T}$ & interior and exterior powers and their centred integrals & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:pk]{p.~\pageref*{nt:pk}}}\\
 $\bar\partial$, $\dd s$, $v_{k,T}$ & Wirtinger derivative, arc length, cut-off error term & \mbox{\cref{sec:cost}} & Sec.~\ref*{sec:cost}, \mbox{\hyperref[nt:dbar]{p.~\pageref*{nt:dbar}}}\\
 $\Ent$ & relative entropy & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:Ent]{p.~\pageref*{nt:Ent}}}\\
-$s$, $L(c)$ & dilation factor $\sqrt{m/A}$; log normalising constant & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
+$s$, $L(c)$ & dilation factor $\sqrt{m/A}$; log normalising constant; $b=a/s^2$ and the dilated gas $G^b_{m,r_m}$ & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
 $\Rot P$ & average of $P$ over rotations & \mbox{\cref{sec:identification}} & Sec.~\ref*{sec:identification}, \mbox{\hyperref[nt:rot]{p.~\pageref*{nt:rot}}}\\
 $\lambda$ (Sec.~\ref*{sec:poincare}), $n$ & law of $n$ particles in a radial potential & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:a0]{p.~\pageref*{nt:a0}}}\\
 $F$, $\Gamma$ (Lem.~\ref*{lem:cov}) & general test functions of the covariance inequality & \mbox{\cref{sec:poincare}} & Lem.~\ref*{lem:cov}, \mbox{\hyperref[lem:cov]{p.~\pageref*{lem:cov}}}\\
@@ -726,7 +726,7 @@ $\mathcal Q$ & energy form & \mbox{\cref{sec:poincare}} & Eq.~\eqref{bochner}, \
 $F_k$, $H$, $h=WH$, $d$, $\zeta$ & rotation modes, source functions, degree of $W$, antisymmetric entire function (only in this proof) & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
 $M_j$, $L$, $\delta_m$ & multiplier, its cap, and the error term & \mbox{\cref{sec:poincare}} & Sec.~\ref*{sec:poincare}, \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
 $x_0$, $\rho_0$, $\rho_N$, $z$ & centre, its density, rescaled density and variable & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:blowup]{p.~\pageref*{nt:blowup}}}\\
-$\mathcal S_N$, $b_N$, $H_N$, $U_N$ & rescaled droplet, its centre offset, energy, potential & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:SN]{p.~\pageref*{nt:SN}}}\\
+$\mathcal S_N$, $b_N$, $H_N$, $U_N$ & rescaled droplet, its centre offset, energy, potential; $\mu_\theta$, $l$, $M$ equilibrium measure, length scale and norm in the bound quoted from~\cite{Serfaty} & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:SN]{p.~\pageref*{nt:SN}}}\\
 $\mu_N$ & centred measure at finite $N$ & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:muN]{p.~\pageref*{nt:muN}}}\\
 $\mathcal K_N$ & bulk region $|x|\le(1-\delta/4)r_V$ & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
 $C_1$, $N_0$, $d$ & range of side lengths and of $N$ in the variance estimate & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[lem:smooth]{p.~\pageref*{lem:smooth}}}\\
@@ -734,10 +734,10 @@ $Q_1$, $Q_2$, $d_i$, $B$, $\mathsf k$ & squares, their sides, the bound on a ker
 $p$, $q$, $\Z^2$ & Fourier indices in the product estimate; integer lattice & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:pq]{p.~\pageref*{nt:pq}}}\\
 $\eta_N$, $\Theta_N$ & cut-off near the edge and field of the outer charges & \mbox{\cref{sec:radial}} & Sec.~\ref*{sec:radial}, \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}, \mbox{\hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}}\\
 $e$, $\psi_L$, $v_L$ & direction, stream function, translation field & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
-$D_v$, $S_v$ & derivative along $v$ and the associated score & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Dv]{p.~\pageref*{nt:Dv}}}\\
-$K_{v,w}$ & kernel of the second variation & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Kvw]{p.~\pageref*{nt:Kvw}}}\\
-$L_0$, $L_j$, $J$, $\bar S$ & separated scales, their number and the average score & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Lj]{p.~\pageref*{nt:Lj}}}\\
-$h_N$, $h_{N,T}$, $\epsilon_N$ & finite $N$ exterior field, its truncation, density error & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:hN]{p.~\pageref*{nt:hN}}}\\
+$D_v$, $S_v$ & derivative along $v$ and the associated score; $D_w$, $S_w$ the same for a second field & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Dv]{p.~\pageref*{nt:Dv}}}\\
+$K_{v,w}$ & kernel of the second variation; $v$, $w$ vector fields & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Kvw]{p.~\pageref*{nt:Kvw}}}\\
+$L_0$, $L_j$, $J$, $\bar S$ & separated scales, their number and the average score; $M$ the larger of two separation scales, $v_M$ its translation field & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:Lj]{p.~\pageref*{nt:Lj}}}\\
+$h_N$, $h_{N,T}$, $\epsilon_N$ & finite $N$ exterior field, its truncation, density error; $\tau$ the truncation error & \mbox{\cref{sec:stationary}} & Sec.~\ref*{sec:stationary}, \mbox{\hyperref[nt:hN]{p.~\pageref*{nt:hN}}}\\
 $F$, $\Gamma$ (Sec.~\ref*{sec:rate}) & rotation average of $e^{-\X(f)}$; quartic perturbation & \mbox{\cref{sec:rate}} & Sec.~\ref*{sec:rate}, \mbox{\hyperref[nt:rateF]{p.~\pageref*{nt:rateF}}}, \mbox{\hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}}\\
 $M_f$, $R_f$ & bound on the Hessian of $f$; radius containing its support & \mbox{\cref{sec:rate}} & Sec.~\ref*{sec:rate}, \mbox{\hyperref[nt:Mf]{p.~\pageref*{nt:Mf}}}\\
 \end{longtable}
